@@ -1,0 +1,1 @@
+import pyaudio, numpy as np; p = pyaudio.PyAudio(); s = p.open(format=pyaudio.paInt16, channels=1, rate=16000, input=True, input_device_index=1, frames_per_buffer=512); print('Speak now...'); [print(int(np.abs(np.frombuffer(s.read(512, exception_on_overflow=False), dtype=np.int16)).mean())) for _ in range(50)]
